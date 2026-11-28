@@ -109,7 +109,7 @@ function render(){
 var h="",open=items.filter(function(x){return !x.done}),dn=items.filter(function(x){return x.done});
 CATS.forEach(function(c,i){var g=open.filter(function(x){return x.cat===i});if(!g.length)return;
 h+='<div class="grp" style="--c:'+c[2]+'"><div class="gh">'+c[1]+' '+c[0]+' <span class="n">'+g.length+'</span></div>'+g.map(function(x){return rowHTML(x,false)}).join("")+'</div>'});
-if(!open.length&&!dn.length)h='<div class="empty">Liste boş 🎈<br>Yukarıdan bir şey ekle ya da aşağıdaki önerilere dokun.</div>';
+if(!open.length&&!dn.length)h='<div class="empty">Liste boş 🎈<br>Aşağıdan bir şey yaz ya da önerilere dokun.</div>';
 if(!open.length&&dn.length)h='<div class="empty">Hepsi tamam 🎉</div>';
 if(dn.length)h+='<div class="done"><div class="dh"><span>✅ Alındı ('+dn.length+')</span><button id="clr">Temizle</button></div>'+dn.map(function(x){return rowHTML(x,true)}).join("")+'</div>';
 $("list").innerHTML=h;
