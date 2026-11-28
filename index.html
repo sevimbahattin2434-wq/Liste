@@ -112,7 +112,7 @@ h+='<div class="grp" style="--c:'+c[2]+'"><div class="gh">'+c[1]+' '+c[0]+' <spa
 if(!open.length&&!dn.length)h='<div class="empty">Liste boş 🎈<br>Aşağıdan bir şey yaz ya da önerilere dokun.</div>';
 if(!open.length&&dn.length)h='<div class="empty">Hepsi tamam 🎉</div>';
 if(dn.length)h+='<div class="done"><div class="dh"><span>✅ Alındı ('+dn.length+')</span><button id="clr">Temizle</button></div>'+dn.map(function(x){return rowHTML(x,true)}).join("")+'</div>';
-$("list").innerHTML=h;
+$("list").innerHTML=h;$("cp").parentNode.style.display=open.length?"":"none";
 var cur=items.map(function(x){return x.name.toLocaleLowerCase("tr")});
 $("quick").innerHTML=hist.filter(function(n){return cur.indexOf(n.toLocaleLowerCase("tr"))<0}).slice(0,10).map(function(n){return '<button data-q="'+esc(n)+'">+ '+esc(n)+'</button>'}).join("");
 var cl=$("clr");if(cl)cl.onclick=function(){items=items.filter(function(x){return !x.done});save();render()}}
